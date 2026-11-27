@@ -15,7 +15,7 @@
         android:theme="@style/Theme.ProjectRetrofit" >
 
         <activity
-            android:name="com.example.projectretrofit.main.Pantalla"
+            android:name="com.example.projectretrofit.main.MainPrincipal"
             android:exported="true">
 
             <intent-filter>
@@ -28,6 +28,10 @@
         <activity
             android:name="com.example.projectretrofit.main.DetallePersonaje"
             android:exported="false" />
+
+        <activity
+            android:name="com.example.projectretrofit.main.Pantalla"
+            android:exported="false"/>
 
     </application>
 
