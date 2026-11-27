@@ -92,15 +92,18 @@ proyectobase-retrofit/
 │       ├── AndroidManifest.xml       ← permisos y Activity principal
 │       ├── java/com/example/projectretrofit/
 │       │   ├── data/                 ← modelos (data class) del JSON
-│       │   │   └── Characters.kt
+│       │   │   ├── Characters.kt
+│       │   │   └── CharacterDetail.kt
 │       │   ├── services/             ← Retrofit: interfaz y cliente HTTP
 │       │   │   └── Service.kt
 │       │   ├── adapter/              ← Adapter + ViewHolder del RecyclerView
 │       │   │   └── CharacterAdapter.kt
-│       │   └── main/                 ← Activity (pantalla principal)
-│       │       └── Pantalla.kt
+│       │   └── main/                 ← Activities (pantallas)
+│       │       ├── Pantalla.kt
+│       │       └── DetallePersonaje.kt
 │       └── res/layout/
 │           ├── pantallaweb.xml       ← pantalla con el RecyclerView
+│           ├── detallepersonaje.xml  ← pantalla de detalle de un personaje
 │           ├── character.xml         ← diseño de cada elemento de la lista
 │           └── mainprincipal.xml
 ├── gradle/libs.versions.toml         ← catálogo de versiones
@@ -113,7 +116,8 @@ proyectobase-retrofit/
 | `data` | La `data class Character` con los campos que devuelve la API (`name`, `image`, …) |
 | `services` | La interfaz de Retrofit con los `@GET` y el objeto que crea el cliente con la `BASE_URL` |
 | `adapter` | El `CharacterAdapter` que pinta cada personaje (nombre + imagen con Glide) |
-| `main` | La Activity `Pantalla`, que configura el RecyclerView y llama a la API con corrutinas |
+| `main` | La Activity `Pantalla`, que configura el RecyclerView y llama a la API con corrutinas, y `DetallePersonaje`, que recibe el `id` del personaje tocado y muestra su detalle |
+| `data` (detalle) | `CharacterDetail`, con todos los campos que devuelve `characters/{id}` |
 
 > Las clases vienen **vacías** (`class Character { }`, `interface RetrofitService { }`, etc.) para que las
 > completes en clase. `Pantalla` ya hereda de `ComponentActivity` y está registrada en el manifest, así que
