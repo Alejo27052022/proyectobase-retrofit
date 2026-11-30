@@ -16,6 +16,10 @@
 
         <activity
             android:name="com.example.projectretrofit.main.Pantalla"
+            android:exported="false" />
+
+        <activity
+            android:name="com.example.projectretrofit.main.Bienvenida"
             android:exported="true">
 
             <intent-filter>
